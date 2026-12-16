@@ -2,9 +2,9 @@
 # -*- coding: utf-8 -*-
 """
 Cloud Whiteboard Stickman Renderer powered by gnipbao/whiteboard-video-engine + FFmpeg.
-Takes AI-generated high-res stickman illustrations in <episode_dir>/images/ and animates
-every scene stroke-by-stroke with a real hand cursor + contour color fill, then stitches
-with synchronized captions, chapter titles, voiceover, and subtle ambient audio.
+Extracts crisp black-ink line art from each high-res stickman illustration and drives
+`whiteboard render-image` to animate real stroke-by-stroke hand drawing + contour color fill.
+No burned-in subtitles (clean full-bleed whiteboard canvas).
 """
 import argparse
 import concurrent.futures
@@ -13,7 +13,8 @@ import os
 import shutil
 import subprocess
 import sys
-from PIL import Image, ImageDraw, ImageFont
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 WIDTH = 1920
 HEIGHT = 1080
@@ -29,29 +30,39 @@ def probe_duration(path: str) -> float:
     return float(res.stdout.strip())
 
 
-def fmt_srt_time(sec: float) -> str:
-    ms = int(round((sec % 1) * 1000))
-    total = int(sec)
-    h = total // 3600
-    m = (total % 3600) // 60
-    s = total % 60
-    return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
+def prepare_registered_pair(src_path: str, color_out: str, lineart_out: str):
+    """Resize color art to exact 1920x1080 and extract pixel-registered black-ink lineart."""
+    im = Image.open(src_path).convert("RGB")
+    # Center-crop / fit to 16:9 1920x1080 cleanly
+    sw, sh = im.size
+    target_ratio = WIDTH / HEIGHT
+    src_ratio = sw / sh
+    if src_ratio > target_ratio:
+        new_w = int(sh * target_ratio)
+        left = (sw - new_w) // 2
+        im = im.crop((left, 0, left + new_w, sh))
+    elif src_ratio < target_ratio:
+        new_h = int(sw / target_ratio)
+        top = (sh - new_h) // 2
+        im = im.crop((0, top, sw, top + new_h))
+    im = im.resize((WIDTH, HEIGHT), Image.Resampling.LANCZOS)
+    im.save(color_out, "PNG")
 
+    # Extract crisp black marker ink strokes on pure #FFFFFF background
+    arr = np.asarray(im, dtype=np.float32)
+    r, g, b = arr[:, :, 0], arr[:, :, 1], arr[:, :, 2]
+    lum = 0.299 * r + 0.587 * g + 0.114 * b
+    # Dark ink pixels (low luminance) + subtle dark edges
+    sat = np.max(arr, axis=2) - np.min(arr, axis=2)
+    is_ink = (lum < 125.0) & ~((sat > 75.0) & (lum > 70.0))
 
-def build_srt(timing_path: str, srt_path: str) -> bool:
-    if not os.path.exists(timing_path):
-        return False
-    data = json.load(open(timing_path, "r", encoding="utf-8"))
-    lines = data.get("lines", [])
-    if not lines:
-        return False
-    with open(srt_path, "w", encoding="utf-8") as f:
-        for idx, ln in enumerate(lines, 1):
-            st = fmt_srt_time(float(ln["start"]))
-            en = fmt_srt_time(float(ln["end"]))
-            txt = ln["text"].strip()
-            f.write(f"{idx}\n{st} --> {en}\n{txt}\n\n")
-    return True
+    # Also capture strong fine contour edges from grayscale
+    gray_im = im.convert("L")
+    edges = np.asarray(gray_im.filter(ImageFilter.FIND_EDGES), dtype=np.float32)
+    is_ink = is_ink | ((edges > 65.0) & (lum < 175.0))
+
+    line_arr = np.where(is_ink, 0, 255).astype(np.uint8)
+    Image.fromarray(line_arr, mode="L").convert("RGB").save(lineart_out, "PNG")
 
 
 def render_single_scene(idx: int, scene: dict, ep_dir: str, work_dir: str) -> str:
@@ -60,50 +71,51 @@ def render_single_scene(idx: int, scene: dict, ep_dir: str, work_dir: str) -> st
     if not os.path.exists(img_path):
         raise FileNotFoundError(f"Missing scene image: {img_path}")
 
-    dur = max(4.0, float(scene["end"]) - float(scene["start"]))
-    # Reserve last ~25% (at least 2.5s, at most 6.0s) for full-color reveal hold
-    tail_color = round(min(6.0, max(2.5, dur * 0.24)), 2)
+    dur = max(6.0, float(scene["end"]) - float(scene["start"]))
+    # Draw strokes for ~78% of the scene duration, then contour-wipe color & hold for ~22%
+    tail_color = round(min(7.5, max(3.5, dur * 0.22)), 2)
     hand = scene.get("hand", "asian")
+
+    color_png = os.path.join(work_dir, f"scene_{idx:03d}_color.png")
+    lineart_png = os.path.join(work_dir, f"scene_{idx:03d}_lineart.png")
+    prepare_registered_pair(img_path, color_png, lineart_png)
 
     seg_raw = os.path.join(work_dir, f"seg_{idx:03d}_raw.mp4")
     seg_norm = os.path.join(work_dir, f"seg_{idx:03d}.mp4")
 
     cmd = [
-        "whiteboard", "render-photo", img_path,
+        "whiteboard", "render-image", lineart_png,
         "-o", seg_raw,
+        "--source-image", color_png,
+        "--source-fit", "exact",
         "--width", str(WIDTH),
         "--height", str(HEIGHT),
         "--duration", f"{dur:.2f}",
         "--fps", str(FPS),
-        "--lineart-provider", "auto",
         "--stroke-detail", "rich",
         "--hand", hand,
         "--color-fill", "contour-wipe",
         "--tail-color", f"{tail_color:.2f}",
     ]
-    print(f"[Scene {idx:02d}] Rendering {dur:.1f}s whiteboard stroke animation from {img_rel}...", flush=True)
+    print(f"[Scene {idx:02d}] Drawing {dur:.1f}s stroke-by-stroke whiteboard animation ({img_rel})...", flush=True)
     res = subprocess.run(cmd, capture_output=True, text=True)
     if res.returncode != 0:
-        print(f"[Scene {idx:02d}] whiteboard CLI warning/error:\n{res.stderr[-800:]}", file=sys.stderr, flush=True)
-        # Fallback: smooth Ken Burns zoom-in on the high-res illustration if lineart fails
-        subprocess.run([
-            "ffmpeg", "-y", "-loop", "1", "-i", img_path,
-            "-t", f"{dur:.2f}",
-            "-vf", f"scale={WIDTH}:{HEIGHT}:force_original_aspect_ratio=increase,crop={WIDTH}:{HEIGHT},fps={FPS}",
-            "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
-            seg_norm,
-        ], check=True)
-        return seg_norm
+        print(f"[Scene {idx:02d}] FATAL whiteboard render-image error:\n{res.stdout[-600:]}\n{res.stderr[-1200:]}", file=sys.stderr, flush=True)
+        raise RuntimeError(f"whiteboard render-image failed on scene {idx}")
 
-    # Normalize resolution, fps, pixel format, and optional top chapter banner via FFmpeg
-    vf_parts = [f"scale={WIDTH}:{HEIGHT}:force_original_aspect_ratio=decrease,pad={WIDTH}:{HEIGHT}:(ow-iw)/2:(oh-ih)/2:color=white,fps={FPS}"]
+    # Smooth fade-in/out + optional subtle top chapter pill (NO burned-in subtitles!)
+    fade_out_start = max(0.0, dur - 0.35)
+    vf_parts = [
+        f"scale={WIDTH}:{HEIGHT},fps={FPS}",
+        f"fade=t=in:st=0:d=0.35,fade=t=out:st={fade_out_start:.2f}:d=0.35",
+    ]
     chapter_banner = scene.get("chapter_banner", "").strip()
     if chapter_banner:
         safe_txt = chapter_banner.replace("\\", "\\\\").replace(":", "\\:").replace("'", "\\'")
         font_file = "/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf"
         vf_parts.append(
-            f"drawbox=x=40:y=30:w=iw-80:h=64:color=black@0.78:t=fill,"
-            f"drawtext=fontfile={font_file}:text='{safe_txt}':fontcolor=white:fontsize=32:x=68:y=46"
+            f"drawbox=x=36:y=28:w=960:h=58:color=black@0.76:t=fill,"
+            f"drawtext=fontfile={font_file}:text='{safe_txt}':fontcolor=white:fontsize=28:x=60:y=43"
         )
 
     subprocess.run([
@@ -121,13 +133,11 @@ def make_thumbnail(ep: dict, ep_dir: str, out_jpg: str):
     base_rel = th.get("image") or "images/thumbnail.jpg"
     base_path = os.path.join(ep_dir, base_rel)
     if not os.path.exists(base_path):
-        # Fallback to first scene image
         base_path = os.path.join(ep_dir, ep["scenes"][0]["image"])
 
     im = Image.open(base_path).convert("RGB").resize((1280, 720), Image.Resampling.LANCZOS)
     draw = ImageDraw.Draw(im, "RGBA")
 
-    # Subtle bottom-left dark gradient scrim so bold text pops with high CTR
     for y in range(360, 720):
         alpha = int(215 * ((y - 360) / 360.0) ** 1.15)
         draw.line([(0, y), (1280, y)], fill=(10, 12, 18, alpha))
@@ -141,17 +151,14 @@ def make_thumbnail(ep: dict, ep_dir: str, out_jpg: str):
     line1 = (th.get("line1") or "5 MẶT TỐI").upper()
     line2 = (th.get("line2") or ep.get("title", "")).upper()
 
-    # Red badge pill top-left
     bb = draw.textbbox((0, 0), badge, font=f_badge)
     bw = (bb[2] - bb[0]) + 44
     draw.rounded_rectangle([42, 36, 42 + bw, 94], radius=12, fill=(220, 38, 38, 245))
     draw.text((64, 46), badge, font=f_badge, fill=(255, 255, 255, 255))
 
-    # Bold 2-line ALL-CAPS headline at bottom with thick black stroke
     draw.text((48, 495), line1, font=f_l1, fill=(255, 255, 255, 255), stroke_width=9, stroke_fill=(0, 0, 0, 255))
     draw.text((48, 592), line2, font=f_l2, fill=(250, 204, 21, 255), stroke_width=9, stroke_fill=(0, 0, 0, 255))
 
-    # Subtle crimson border
     draw.rectangle([4, 4, 1275, 715], outline=(239, 68, 68, 255), width=8)
     im.save(out_jpg, "JPEG", quality=93)
     print(f"DONE THUMBNAIL: {out_jpg}", flush=True)
@@ -172,11 +179,9 @@ def main():
     voice_path = os.path.join(ep_dir, "voice.mp3")
     voice_dur = probe_duration(voice_path)
     scenes = ep["scenes"]
-
-    # Align final scene end to exact voiceover duration
     scenes[-1]["end"] = round(voice_dur, 3)
 
-    # Render whiteboard segments in parallel (2 workers on GitHub Actions 4-vCPU runner)
+    # Render all whiteboard stroke-animation scenes in parallel (2 workers on 4-vCPU runner)
     segments = [None] * len(scenes)
     with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
         futs = {
@@ -198,21 +203,9 @@ def main():
         "-c", "copy", merged_video,
     ], check=True)
 
-    srt_path = os.path.join(work_dir, "captions.srt")
-    has_srt = build_srt(os.path.join(ep_dir, "voice_timing.json"), srt_path)
-
     final_mp4 = os.path.join(out_dir, "final_video.mp4")
-    vf = []
-    if has_srt:
-        esc_srt = srt_path.replace("\\", "/").replace(":", "\\:")
-        style = (
-            "FontName=Noto Sans,FontSize=20,Bold=1,PrimaryColour=&H00FFFFFF,"
-            "OutlineColour=&H00000000,BackColour=&H96000000,BorderStyle=4,Outline=1,Shadow=0,"
-            "Alignment=2,MarginV=32"
-        )
-        vf.append(f"subtitles='{esc_srt}':force_style='{style}'")
-
-    cmd_final = [
+    # Mix voiceover + subtle dark ambient drone, NO burned-in subtitles!
+    subprocess.run([
         "ffmpeg", "-y",
         "-i", merged_video,
         "-i", voice_path,
@@ -220,18 +213,14 @@ def main():
         "-filter_complex",
         "[2:a]lowpass=f=200,volume=0.30[bgm];[1:a][bgm]amix=inputs=2:duration=first:dropout_transition=2,loudnorm=I=-16:TP=-1.5:LRA=11[aout]",
         "-map", "0:v:0", "-map", "[aout]",
-    ]
-    if vf:
-        cmd_final += ["-vf", ",".join(vf), "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p"]
-    else:
-        cmd_final += ["-c:v", "copy"]
-
-    cmd_final += ["-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", final_mp4]
-    subprocess.run(cmd_final, check=True)
+        "-c:v", "copy",
+        "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart",
+        final_mp4,
+    ], check=True)
 
     make_thumbnail(ep, ep_dir, os.path.join(out_dir, "thumbnail_1280x720.jpg"))
     shutil.rmtree(work_dir, ignore_errors=True)
-    print(f"DONE FINAL VIDEO: {final_mp4} ({voice_dur / 60:.2f} min)", flush=True)
+    print(f"DONE FINAL VIDEO (NO SUBS, FULL STROKE ANIMATION): {final_mp4} ({voice_dur / 60:.2f} min)", flush=True)
 
 
 if __name__ == "__main__":
