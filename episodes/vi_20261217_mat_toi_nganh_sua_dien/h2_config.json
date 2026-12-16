@@ -1,0 +1,16 @@
+{
+  "name": "vi_20261217_mat_toi_nganh_sua_dien",
+  "title": "5 Mặt Tối Của Ngành Sửa Điện Mà Bạn Chưa Biết",
+  "pack": "whatif",
+  "lang": "vi",
+  "style": "flat",
+  "bars": "none",
+  "captions": false,
+  "width": 1920,
+  "height": 1080,
+  "fps": 24,
+  "music": {
+    "enabled": true,
+    "gainDb": -16
+  }
+}
