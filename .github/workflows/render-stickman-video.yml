@@ -21,33 +21,84 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
       - name: Setup Python 3.11
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
 
-      - name: Install FFmpeg & Noto Fonts
+      - name: Install FFmpeg, Noto Fonts & Python audio libs
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg fonts-noto fonts-noto-core
-
-      - name: Install gnipbao/whiteboard-video-engine (MIT)
-        run: |
           python3 -m pip install --upgrade pip -q
-          python3 -m pip install -q "git+https://github.com/gnipbao/whiteboard-video-engine.git"
-          whiteboard doctor || true
+          python3 -m pip install -q numpy scipy soundfile Pillow
 
-      - name: Render 1080p Whiteboard Stickman Video (8+ min)
+      - name: Setup H2 2D Studio (Playwright Chromium + Synth Audio)
+        working-directory: h2-studio
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install chromium --with-deps
+          python3 audio/build_audio.py
+
+      - name: Assemble H2 Studio Project & Render 1080p Animated Video
         env:
           EPISODE_ID: ${{ github.event.inputs.episode_id }}
         run: |
           EP_DIR="${{ github.workspace }}/episodes/${EPISODE_ID}"
           OUT_DIR="${{ github.workspace }}/out/${EPISODE_ID}"
-          mkdir -p "${OUT_DIR}"
+          PROJ="${{ github.workspace }}/h2-studio/projects/${EPISODE_ID}"
+          mkdir -p "${OUT_DIR}" "${PROJ}/story" "${PROJ}/timeline" "${PROJ}/anh" "${PROJ}/scenes/shots" "${PROJ}/out"
 
-          python3 renderer/render_whiteboard_long.py \
-            --episode-dir "${EP_DIR}" \
-            --out-dir "${OUT_DIR}"
+          cp "${EP_DIR}/h2_config.json" "${PROJ}/config.json"
+          cp "${EP_DIR}/h2_shots.json" "${PROJ}/story/shots.json"
+
+          # Convert uploaded compact MP3 voice to 48kHz WAV for H2 Studio mix.py
+          ffmpeg -y -i "${EP_DIR}/voice.mp3" -ar 48000 -ac 1 "${PROJ}/timeline/voice.wav"
+
+          # Stage AI illustrations into anh/ (so tpl: "ai" finds them cleanly)
+          if [ -d "${EP_DIR}/images" ]; then
+            cp "${EP_DIR}/images/"*.jpg "${PROJ}/anh/" 2>/dev/null || true
+            cp "${EP_DIR}/images/"*.png "${PROJ}/anh/" 2>/dev/null || true
+          fi
+
+          cd "${{ github.workspace }}/h2-studio"
+          node render.mjs --project "projects/${EPISODE_ID}" --workers 4
+          python3 tools/mix.py --project "projects/${EPISODE_ID}"
+
+          # Copy final mixed MP4 to OUT_DIR/final_video.mp4
+          MP4_SRC=$(ls "${PROJ}/out/"*.mp4 | head -n 1)
+          cp "${MP4_SRC}" "${OUT_DIR}/final_video.mp4"
+
+          # Render high-CTR 1280x720 thumbnail from AI thumbnail art
+          python3 -c "
+          import json, os
+          from PIL import Image, ImageDraw, ImageFont
+          ep = json.load(open('${EP_DIR}/episode.json', encoding='utf-8'))
+          th = ep.get('thumbnail', {})
+          base = os.path.join('${EP_DIR}', th.get('image', 'images/thumbnail.jpg'))
+          im = Image.open(base).convert('RGB').resize((1280, 720), Image.Resampling.LANCZOS)
+          draw = ImageDraw.Draw(im, 'RGBA')
+          for y in range(360, 720):
+              a = int(215 * ((y - 360) / 360.0) ** 1.15)
+              draw.line([(0, y), (1280, y)], fill=(10, 12, 18, a))
+          fp = '/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf'
+          f_b, f_1, f_2 = ImageFont.truetype(fp, 34), ImageFont.truetype(fp, 86), ImageFont.truetype(fp, 82)
+          badge = (th.get('badge') or 'SỰ THẬT ÍT AI BIẾT').upper()
+          l1 = (th.get('line1') or '5 MẶT TỐI').upper()
+          l2 = (th.get('line2') or ep.get('title', '')).upper()
+          bb = draw.textbbox((0, 0), badge, font=f_b)
+          draw.rounded_rectangle([42, 36, 42 + (bb[2] - bb[0]) + 44, 94], radius=12, fill=(220, 38, 38, 245))
+          draw.text((64, 46), badge, font=f_b, fill=(255, 255, 255, 255))
+          draw.text((48, 495), l1, font=f_1, fill=(255, 255, 255, 255), stroke_width=9, stroke_fill=(0, 0, 0, 255))
+          draw.text((48, 592), l2, font=f_2, fill=(250, 204, 21, 255), stroke_width=9, stroke_fill=(0, 0, 0, 255))
+          draw.rectangle([4, 4, 1275, 715], outline=(239, 68, 68, 255), width=8)
+          im.save('${OUT_DIR}/thumbnail_1280x720.jpg', 'JPEG', quality=93)
+          "
 
           ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 "${OUT_DIR}/final_video.mp4"
 
@@ -75,7 +126,7 @@ jobs:
             "${OUT_DIR}/final_video.mp4" \
             "${OUT_DIR}/thumbnail_1280x720.jpg" \
             --title "Episode ${EPISODE_ID}" \
-            --notes "Cloud-rendered 1080p Whiteboard Stickman Video powered by gnipbao/whiteboard-video-engine + GitHub Actions."
+            --notes "Cloud-rendered 1080p Animated Stickman Video powered by H2 2D Studio + GitHub Actions (No Subtitles)."
 
       - name: Upload Actions Artifact (3-day retention)
         uses: actions/upload-artifact@v4
