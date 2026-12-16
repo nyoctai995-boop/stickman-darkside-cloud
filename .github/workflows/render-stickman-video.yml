@@ -1,0 +1,96 @@
+name: Render Stickman Long-Form Video
+
+on:
+  workflow_dispatch:
+    inputs:
+      episode_id:
+        description: "Episode folder name inside episodes/ (e.g. vi_20261217_mat_toi_sua_dien)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install FFmpeg & Noto Fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto fonts-noto-core
+
+      - name: Pull kaomei/stickman-video-director assets (MIT)
+        run: |
+          git clone --depth 1 https://github.com/kaomei/stickman-video-director.git vendor/stickman-video-director
+          echo "Pulled kaomei/stickman-video-director successfully."
+
+      - name: Install renderer dependencies
+        working-directory: renderer
+        run: npm install --no-audit --no-fund
+
+      - name: Render 1080p Stickman Video (8+ min)
+        env:
+          EPISODE_ID: ${{ github.event.inputs.episode_id }}
+          VENDOR_DIR: ${{ github.workspace }}/vendor/stickman-video-director/skills/directing-stickman-videos
+        run: |
+          EP_DIR="${{ github.workspace }}/episodes/${EPISODE_ID}"
+          OUT_DIR="${{ github.workspace }}/out/${EPISODE_ID}"
+          mkdir -p "${OUT_DIR}"
+
+          node renderer/render_stickman_long.mjs \
+            --episode "${EP_DIR}/episode.json" \
+            --voice "${EP_DIR}/voice.mp3" \
+            --out "${OUT_DIR}/final_video.mp4" \
+            --vendor "${VENDOR_DIR}"
+
+          node renderer/render_thumbnail.mjs \
+            --episode "${EP_DIR}/episode.json" \
+            --out "${OUT_DIR}/thumbnail_1280x720.jpg" \
+            --vendor "${VENDOR_DIR}"
+
+          ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 "${OUT_DIR}/final_video.mp4"
+
+      - name: Prune older GitHub Releases (keep repo & storage light)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          OLD_TAGS=$(gh release list --limit 20 --json tagName -q '.[].tagName' || true)
+          for tag in $OLD_TAGS; do
+            if [ "$tag" != "ep-${{ github.event.inputs.episode_id }}" ]; then
+              echo "Deleting old release: $tag"
+              gh release delete "$tag" --yes --cleanup-tag || true
+            fi
+          done
+
+      - name: Publish Release with Final MP4 & Thumbnail
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EPISODE_ID: ${{ github.event.inputs.episode_id }}
+        run: |
+          OUT_DIR="${{ github.workspace }}/out/${EPISODE_ID}"
+          TAG="ep-${EPISODE_ID}"
+          gh release delete "${TAG}" --yes --cleanup-tag 2>/dev/null || true
+          gh release create "${TAG}" \
+            "${OUT_DIR}/final_video.mp4" \
+            "${OUT_DIR}/thumbnail_1280x720.jpg" \
+            --title "Episode ${EPISODE_ID}" \
+            --notes "Cloud-rendered 1080p Stickman Long-Form Video (powered by kaomei/stickman-video-director assets + GitHub Actions)."
+
+      - name: Upload Actions Artifact (3-day retention)
+        uses: actions/upload-artifact@v4
+        with:
+          name: stickman-${{ github.event.inputs.episode_id }}
+          path: out/${{ github.event.inputs.episode_id }}/*
+          retention-days: 3
