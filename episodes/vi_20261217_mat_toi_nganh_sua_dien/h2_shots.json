@@ -1,0 +1,2540 @@
+{
+  "title": "5 Mặt Tối Của Ngành Sửa Điện Mà Bạn Chưa Biết",
+  "duration": 606.428,
+  "music": [
+    {
+      "start": 0,
+      "end": 74,
+      "bed": "tension",
+      "gainDb": 0
+    },
+    {
+      "start": 74,
+      "end": 178,
+      "bed": "curious",
+      "gainDb": 0
+    },
+    {
+      "start": 178,
+      "end": 272,
+      "bed": "suspense",
+      "gainDb": 0
+    },
+    {
+      "start": 272,
+      "end": 361,
+      "bed": "mystery",
+      "gainDb": 0
+    },
+    {
+      "start": 361,
+      "end": 453,
+      "bed": "somber",
+      "gainDb": 0
+    },
+    {
+      "start": 453,
+      "end": 537,
+      "bed": "tension",
+      "gainDb": 0
+    },
+    {
+      "start": 537,
+      "end": 606.428,
+      "bed": "emotional",
+      "gainDb": 0
+    }
+  ],
+  "sfx": [
+    {
+      "t": 73.2,
+      "name": "riser_2s",
+      "gain": -12
+    },
+    {
+      "t": 177.2,
+      "name": "riser_2s",
+      "gain": -12
+    },
+    {
+      "t": 271.2,
+      "name": "riser_2s",
+      "gain": -12
+    },
+    {
+      "t": 360.2,
+      "name": "riser_2s",
+      "gain": -12
+    },
+    {
+      "t": 452.2,
+      "name": "riser_2s",
+      "gain": -12
+    }
+  ],
+  "shots": [
+    {
+      "id": "s001",
+      "start": 0.5,
+      "end": 8.574,
+      "line": "Mỗi lần nhà bạn bất ngờ mất điện giữa đêm khuya nóng bức, bạn vội vàng mở điện thoại tìm số thợ sửa điện gần nhất với giá kiểm tra chỉ năm mươi nghìn đồng.",
+      "in": {
+        "type": "cut"
+      },
+      "sfx": [],
+      "tpl": "ai",
+      "args": {
+        "img": "scene_01",
+        "crop": 1.08,
+        "zoom": [
+          0.55,
+          0.45,
+          1.15,
+          0,
+          8.074
+        ]
+      }
+    },
+    {
+      "id": "s002",
+      "start": 8.574,
+      "end": 13.393,
+      "line": "Bạn nghĩ họ chỉ cần đến vặn lại vài con ốc, thay chiếc cầu dao nhỏ rồi ra về trong êm đẹp.",
+      "in": {
+        "type": "cut"
+      },
+      "sfx": [],
+      "tpl": "host",
+      "args": {
+        "bg": "white",
+        "pose": "shrug",
+        "face": "thinking",
+        "talk": true,
+        "x": 0.34,
+        "bubble": {
+          "x": 0.68,
+          "y": 0.34,
+          "text": "Chỉ vặn vài con ốc?",
+          "tail": [
+            0.46,
+            0.48
+          ]
+        }
+      }
+    },
+    {
+      "id": "s003",
+      "start": 13.393,
+      "end": 22.627,
+      "line": "Nhưng bạn có biết rằng, đằng sau những tờ rơi dán kín cột điện và những hộp kỹ thuật tưởng chừng vô hại kia lại ẩn chứa hàng loạt góc khuất rùng mình mà ít ai dám nói thẳng ra không?",
+      "in": {
+        "type": "cut"
+      },
+      "sfx": [],
+      "tpl": "bighead",
+      "args": {
+        "bg": "paper",
+        "face": "surprised",
+        "talk": true,
+        "x": 0.45,
+        "hand": "?!"
+      }
+    },
+    {
+      "id": "s004",
+      "start": 22.627,
+      "end": 30.625,
+      "line": "Từ những cú lừa vẽ bệnh khiến chủ nhà mất hàng triệu đồng chỉ vì một mối nối lỏng, cho đến những quả bom hẹn giờ nằm âm ỉ ngay trong bức tường phòng ngủ của bạn.",
+      "in": {
+        "type": "cut"
+      },
+      "sfx": [],
+      "tpl": "ai",
+      "args": {
+        "img": "scene_02",
+        "crop": 1.08,
+        "zoom": [
+          0.5,
+          0.5,
+          1.14,
+          0,
+          7.998000000000001
+        ]
+      }
+    },
+    {
+      "id": "s005",
+      "start": 30.625,
+      "end": 38.29,
+      "line": "Và đáng sợ hơn cả, mặt tối thứ năm ở cuối video này mới là lý do khiến ngay cả những người thợ điện chân chính nhất cũng phải lắc đầu ngao ngán.",
+      "in": {
+        "type": "cut"
+      },
+      "sfx": [],
+      "tpl": "host",
+      "args": {
+        "bg": "white",
+        "pose": "hips",
+        "face": "neutral",
+        "talk": true,
+        "x": 0.36,
+        "look": 1,
+        "zoom": [
+          0.5,
+          0.5,
+          1.07,
+          0,
+          7.664999999999999
+        ]
+      }
+    },
+    {
+      "id": "s006",
+      "start": 38.29,
+      "end": 44.937,
+      "line": "Điện là thứ mà chúng ta sử dụng mỗi giây trong ngày, nhưng hầu như chẳng ai hiểu rõ điều gì đang thực sự chạy bên trong bức tường nhà mình.",
+      "in": {
+        "type": "cut"
+      },
+      "sfx": [],
+      "tpl": "ai",
+      "args": {
+        "img": "scene_02",
+        "crop": 1.08,
+        "focus": [
+          0.55,
+          0.48
+        ],
+        "zoom": [
+          0.55,
+          0.48,
+          1.14,
+          0,
+          6.6469999999999985
+        ]
+      }
+    },
+    {
+      "id": "s007",
+      "start": 44.937,
+      "end": 52.405,
+      "line": "Chính sự thiếu hiểu biết đó đã biến ngành sửa chữa điện dân dụng trở thành một trong những lĩnh vực dễ nảy sinh góc khuất nhất trong xã hội hiện đại.",
+      "in": {
+        "type": "cut"
+      },
+      "sfx": [],
+      "tpl": "comp",
+      "args": {
+        "bg": "paper",
+        "people": [
+          {
+            "preset": "craftsman",
+            "x": 0.3,
+            "from": 0.24,
+            "to": 0.33,
+            "pose": "point",
+            "face": "angry",
+            "talk": true
+          },
+          {
+            "preset": "host",
+            "x": 0.68,
+            "pose": "think",
+            "face": "worried",
+            "look": -1
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              0.38,
+              0.42
+            ],
+            "to": [
+              0.6,
+              0.42
+            ],
+            "color": "#c9473a",
+            "at": 0.4
+          }
+        ],
+        "zoom": [
+          0.5,
+          0.5,
+          1.06,
+          0,
+          7.4680000000000035
+        ]
+      }
+    },
+    {
+      "id": "s008",
+      "start": 52.405,
+      "end": 58.037,
+      "line": "Ở ngoài kia có rất nhiều người thợ điện tận tâm, tay nghề cao và sống đàng hoàng bằng sức lao động của mình.",
+      "in": {
+        "type": "cut"
+      },
+      "sfx": [],
+      "tpl": "bighead",
+      "args": {
+        "bg": "white",
+        "preset": "host",
+        "face": "worried",
+        "talk": true,
+        "x": 0.5,
+        "hand": false
+      }
+    },
+    {
+      "id": "s009",
+      "start": 58.037,
+      "end": 64.628,
+      "line": "Thế nhưng, xen lẫn trong đó là một mảng tối đầy rẫy sự gian dối, cẩu thả và cả những rủi ro đánh đổi bằng tính mạng.",
+      "in": {
+        "type": "cut"
+      },
+      "sfx": [],
+      "tpl": "host",
+      "args": {
+        "bg": "white",
+        "pose": "present",
+        "face": "worried",
+        "talk": true,
+        "x": 0.36,
+        "look": 1,
+        "zoom": [
+          0.5,
+          0.5,
+          1.07,
+          0,
+          6.591000000000001
+        ]
+      }
+    },
+    {
+      "id": "s010",
+      "start": 64.628,
+      "end": 74.388,
+      "line": "Hôm nay, hãy cùng mình bóc trần năm mặt tối của ngành sửa điện mà hầu hết người tiêu dùng chưa từng biết, để lần tới khi nhà bạn gặp sự cố, bạn không còn trở thành con mồi dễ dàng nữa.",
+      "in": {
+        "type": "cut"
+      },
+      "sfx": [],
+      "tpl": "ai",
+      "args": {
+        "img": "scene_02",
+        "crop": 1.08,
+        "focus": [
+          0.55,
+          0.48
+        ],
+        "zoom": [
+          0.55,
+          0.48,
+          1.14,
+          0,
+          9.760000000000005
+        ]
+      }
+    },
+    {
+      "id": "s011",
+      "start": 74.388,
+      "end": 78.179,
+      "line": "Mặt tối thứ nhất: Cái bẫy báo giá mồi và nghệ thuật vẽ bệnh tinh vi.",
+      "in": {
+        "type": "fade"
+      },
+      "sfx": [
+        {
+          "at": 0.1,
+          "name": "whoosh_fast",
+          "gain": -8
+        }
+      ],
+      "tpl": "title",
+      "args": {
+        "bg": "paper",
+        "text": "MẶT TỐI #1: BÁO GIÁ MỒI & CHIÊU TRÒ VẼ BỆNH",
+        "sub": "SỰ THẬT ÍT AI DÁM NÓI",
+        "size": 76,
+        "color": "#c9473a"
+      }
+    },
+    {
+      "id": "s012",
+      "start": 78.179,
+      "end": 86.837,
+      "line": "Chắc hẳn bạn đã quá quen thuộc với những tấm biển nhỏ dán dày đặc trên cột điện, tường rào, hay những bài quảng cáo chạy đầu trang tìm kiếm với dòng chữ cực kỳ hấp dẫn.",
+      "in": {
+        "type": "cut"
+      },
+      "sfx": [],
+      "tpl": "bighead",
+      "args": {
+        "bg": "white",
+        "preset": "host",
+        "face": "sad",
+        "talk": true,
+        "x": 0.5,
+        "hand": "!"
+      }
+    },
+    {
+      "id": "s013",
+      "start": 86.837,
+      "end": 92.912,
+      "line": "Kiểm tra điện tại nhà chỉ năm mươi nghìn, có mặt sau mười lăm phút, phục vụ hai mươi bốn trên bảy, bảo hành trọn đời.",
+      "in": {
+        "type": "cut"
+      },
+      "sfx": [
+        {
+          "at": 0.4,
+          "name": "pop",
+          "gain": -8
+        }
+      ],
+      "tpl": "compare",
+      "args": {
+        "bg": "paper",
+        "left": {
+          "text": "50.000đ",
+          "label": "QUẢNG CÁO MỒI",
+          "color": "#2f855a"
+        },
+        "right": {
+          "text": "3.000.000đ+",
+          "label": "HÓA ĐƠN THỰC TẾ",
+          "color": "#c9473a"
+        },
+        "sign": "arrow"
+      }
+    },
+    {
+      "id": "s014",
+      "start": 92.912,
+      "end": 100.323,
+      "line": "Nghe thì có vẻ cực kỳ chuyên nghiệp và rẻ đến khó tin, nhưng trong giới thợ thiếu uy tín, đó chỉ là mồi câu để bước được chân vào cửa nhà bạn.",
+      "in": {
+        "type": "cut"
+      },
+      "sfx": [],
+      "tpl": "ai",
+      "args": {
+        "img": "scene_04",
+        "crop": 1.08,
+        "focus": [
+          0.55,
+          0.48
+        ],
+        "zoom": [
+          0.55,
+          0.48,
+          1.14,
+          0,
+          7.410999999999987
+        ]
+      }
+    },
+    {
+      "id": "s015",
+      "start": 100.323,
+      "end": 103.374,
+      "line": "Một khi đã có mặt, kịch bản vẽ bệnh mới thực sự bắt đầu.",
+      "in": {
+        "type": "cut"
+      },
+      "sfx": [],
+      "tpl": "comp",
+      "args": {
+        "bg": "paper",
+        "people": [
+          {
+            "preset": "craftsman",
+            "x": 0.3,
+            "from": 0.24,
+            "to": 0.33,
+            "pose": "point",
+            "face": "angry",
+            "talk": true
+          },
+          {
+            "preset": "host",
+            "x": 0.68,
+            "pose": "scared",
+            "face": "shock",
+            "look": -1
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              0.38,
+              0.42
+            ],
+            "to": [
+              0.6,
+              0.42
+            ],
+            "color": "#c9473a",
+            "at": 0.4
+          }
+        ],
+        "zoom": [
+          0.5,
+          0.5,
+          1.06,
+          0,
+          3.051000000000002
+        ]
+      }
+    },
+    {
+      "id": "s016",
+      "start": 103.374,
+      "end": 113.73,
+      "line": "Thực tế, phần lớn sự cố điện dân dụng trong gia đình rất đơn giản, như lỏng đầu dây ở ổ cắm, nhảy cầu dao do quá tải tạm thời, hoặc hỏng một chiếc aptomat có giá gốc chỉ vài chục nghìn đồng.",
+      "in": {
+        "type": "cut"
+      },
+      "sfx": [],
+      "tpl": "bighead",
+      "args": {
+        "bg": "white",
+        "preset": "host",
+        "face": "thinking",
+        "talk": true,
+        "x": 0.5,
+        "hand": "!"
+      }
+    },
+    {
+      "id": "s017",
+      "start": 113.73,
+      "end": 118.747,
+      "line": "Nếu sửa đúng bệnh và báo đúng giá, người thợ chỉ thu về khoảng một trăm đến hai trăm nghìn đồng tiền công.",
+      "in": {
+        "type": "cut"
+      },
+      "sfx": [],
+      "tpl": "host",
+      "args": {
+        "bg": "white",
+        "pose": "think",
+        "face": "neutral",
+        "talk": true,
+        "x": 0.36,
+        "look": 1,
+        "zoom": [
+          0.5,
+          0.5,
+          1.07,
+          0,
+          5.016999999999996
+        ]
+      }
+    },
+    {
+      "id": "s018",
+      "start": 118.747,
+      "end": 126.118,
+      "line": "Con số đó quá nhỏ đối với những kẻ làm ăn chộp giật, vốn phải chia phần trăm cao cho các đầu mối chạy quảng cáo hoặc môi giới gọi việc.",
+      "in": {
+        "type": "cut"
+      },
+      "sfx": [],
+      "tpl": "ai",
+      "args": {
+        "img": "scene_03",
+        "crop": 1.08,
+        "focus": [
+          0.55,
+          0.48
+        ],
+        "zoom": [
+          0.55,
+          0.48,
+          1.14,
+          0,
+          7.370999999999995
+        ]
+      }
+    },
+    {
+      "id": "s019",
+      "start": 126.118,
+      "end": 133.006,
+      "line": "Thế là khi chủ nhà quay đi lấy nước hoặc ra ngoài nghe điện thoại, một vài tay thợ gian dối sẽ nhanh tay làm sự cố trở nên nghiêm trọng hơn.",
+      "in": {
+        "type": "cut"
+      },
+      "sfx": [],
+      "tpl": "comp",
+      "args": {
+        "bg": "paper",
+        "people": [
+          {
+            "preset": "craftsman",
+            "x": 0.3,
+            "from": 0.24,
+            "to": 0.33,
+            "pose": "point",
+            "face": "angry",
+            "talk": true
+          },
+          {
+            "preset": "host",
+            "x": 0.68,
+            "pose": "scared",
+            "face": "shock",
+            "look": -1
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              0.38,
+              0.42
+            ],
+            "to": [
+              0.6,
+              0.42
+            ],
+            "color": "#c9473a",
+            "at": 0.4
+          }
+        ],
+        "zoom": [
+          0.5,
+          0.5,
+          1.06,
+          0,
+          6.888000000000005
+        ]
+      }
+    },
+    {
+      "id": "s020",
+      "start": 133.006,
+      "end": 139.608,
+      "line": "Có kẻ cố tình bẻ gãy lẫy nhựa bên trong cầu dao, có kẻ dùng kìm cắt nhẹ vỏ dây rồi chập thử cho đánh lửa để tạo mùi khét.",
+      "in": {
+        "type": "cut"
+      },
+      "sfx": [],
+      "tpl": "bighead",
+      "args": {
+        "bg": "white",
+        "preset": "host",
+        "face": "worried",
+        "talk": true,
+        "x": 0.5,
+        "hand": "!"
+      }
+    },
+    {
+      "id": "s021",
+      "start": 139.608,
+      "end": 145.106,
+      "line": "Ngay sau đó, họ bước ra với vẻ mặt cực kỳ căng thẳng và buông ra những thuật ngữ kỹ thuật nghe rất đáng sợ.",
+      "in": {
+        "type": "cut"
+      },
+      "sfx": [],
+      "tpl": "host",
+      "args": {
+        "bg": "white",
+        "pose": "facepalm",
+        "face": "worried",
+        "talk": true,
+        "x": 0.36,
+        "look": 1,
+        "zoom": [
+          0.5,
+          0.5,
+          1.07,
+          0,
+          5.4979999999999905
+        ]
+      }
+    },
+    {
+      "id": "s022",
+      "start": 145.106,
+      "end": 154.822,
+      "line": "Họ sẽ nói rằng hệ thống điện nhà bạn đã bị chập ngầm trong tường, dây dẫn đã mục nát hết rồi, nếu không đục tường đi lại đường dây ngay hôm nay thì rất dễ xảy ra cháy nổ cả căn nhà.",
+      "in": {
+        "type": "cut"
+      },
+      "sfx": [],
+      "tpl": "ai",
+      "args": {
+        "img": "scene_04",
+        "crop": 1.08,
+        "focus": [
+          0.55,
+          0.48
+        ],
+        "zoom": [
+          0.55,
+          0.48,
+          1.14,
+          0,
+          9.716000000000008
+        ]
+      }
+    },
+    {
+      "id": "s023",
+      "start": 154.822,
+      "end": 161.865,
+      "line": "Trước lời hù dọa đánh thẳng vào nỗi sợ an toàn của gia đình, chín trên mười chủ nhà sẽ gật đầu đồng ý vì chẳng ai dám đánh cược với ngọn lửa.",
+      "in": {
+        "type": "cut"
+      },
+      "sfx": [],
+      "tpl": "comp",
+      "args": {
+        "bg": "paper",
+        "people": [
+          {
+            "preset": "craftsman",
+            "x": 0.3,
+            "from": 0.24,
+            "to": 0.33,
+            "pose": "point",
+            "face": "angry",
+            "talk": true
+          },
+          {
+            "preset": "host",
+            "x": 0.68,
+            "pose": "scared",
+            "face": "shock",
+            "look": -1
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              0.38,
+              0.42
+            ],
+            "to": [
+              0.6,
+              0.42
+            ],
+            "color": "#c9473a",
+            "at": 0.4
+          }
+        ],
+        "zoom": [
+          0.5,
+          0.5,
+          1.06,
+          0,
+          7.043000000000006
+        ]
+      }
+    },
+    {
+      "id": "s024",
+      "start": 161.865,
+      "end": 168.921,
+      "line": "Và thế là từ một lỗi vặt tốn vài chục nghìn, hóa đơn cuối cùng bị thổi phồng lên thành hai triệu, ba triệu, thậm chí cả chục triệu đồng.",
+      "in": {
+        "type": "cut"
+      },
+      "sfx": [],
+      "tpl": "counter",
+      "args": {
+        "bg": "paper",
+        "from": 50000,
+        "to": 3500000,
+        "suffix": "đ",
+        "color": "#c9473a",
+        "label": "HÓA ĐƠN BỊ VẼ BỆNH THỔI PHỒNG",
+        "dur": 2.2
+      }
+    },
+    {
+      "id": "s025",
+      "start": 168.921,
+      "end": 171.707,
+      "line": "Còn lời hứa bảo hành trọn đời trên tờ rơi kia thì sao?",
+      "in": {
+        "type": "cut"
+      },
+      "sfx": [],
+      "tpl": "host",
+      "args": {
+        "bg": "white",
+        "pose": "shrug",
+        "face": "thinking",
+        "talk": true,
+        "x": 0.36,
+        "look": 1,
+        "zoom": [
+          0.5,
+          0.5,
+          1.07,
+          0,
+          2.7860000000000014
+        ]
+      }
+    },
+    {
+      "id": "s026",
+      "start": 171.707,
+      "end": 178.423,
+      "line": "Chỉ vài tuần sau khi sự cố tái diễn, bạn gọi lại vào số điện thoại đó thì chỉ nghe thấy tiếng thuê bao không liên lạc được.",
+      "in": {
+        "type": "cut"
+      },
+      "sfx": [],
+      "tpl": "note",
+      "args": {
+        "bg": "table",
+        "text": "Chỉ vài tuần sau khi sự cố tái diễn, bạn gọi lại vào số điện thoại đ...",
+        "sub": "CẢNH BÁO AN TOÀN ĐIỆN",
+        "size": 58
+      }
+    },
+    {
+      "id": "s027",
+      "start": 178.423,
+      "end": 182.694,
+      "line": "Mặt tối thứ hai: Đánh tráo vật tư giả và quả bom hẹn giờ nằm trong tường nhà bạn.",
+      "in": {
+        "type": "fade"
+      },
+      "sfx": [
+        {
+          "at": 0.1,
+          "name": "whoosh_fast",
+          "gain": -8
+        }
+      ],
+      "tpl": "title",
+      "args": {
+        "bg": "paper",
+        "text": "MẶT TỐI #2: VẬT TƯ GIẢ — QUẢ BOM HẸN GIỜ",
+        "sub": "SỰ THẬT ÍT AI DÁM NÓI",
+        "size": 76,
+        "color": "#c9473a"
+      }
+    },
+    {
+      "id": "s028",
+      "start": 182.694,
+      "end": 191.409,
+      "line": "Nếu bạn nghĩ mất thêm vài triệu tiền công đã là điều tệ nhất, thì mặt tối thứ hai còn nguy hiểm hơn gấp nhiều lần vì nó đe dọa trực tiếp đến tính mạng của cả gia đình bạn.",
+      "in": {
+        "type": "cut"
+      },
+      "sfx": [],
+      "tpl": "bighead",
+      "args": {
+        "bg": "white",
+        "preset": "host",
+        "face": "thinking",
+        "talk": true,
+        "x": 0.5,
+        "hand": "!"
+      }
+    },
+    {
+      "id": "s029",
+      "start": 191.409,
+      "end": 199.6,
+      "line": "Khi thợ báo cần thay mới dây điện, ổ cắm hay cầu dao chống giật, họ thường đọc tên những thương hiệu lớn, uy tín lâu năm và tính tiền theo đúng mức giá hàng chính hãng.",
+      "in": {
+        "type": "cut"
+      },
+      "sfx": [],
+      "tpl": "host",
+      "args": {
+        "bg": "white",
+        "pose": "point",
+        "face": "neutral",
+        "talk": true,
+        "x": 0.36,
+        "look": 1,
+        "zoom": [
+          0.5,
+          0.5,
+          1.07,
+          0,
+          8.191000000000003
+        ]
+      }
+    },
+    {
+      "id": "s030",
+      "start": 199.6,
+      "end": 205.383,
+      "line": "Nhưng sự thật là rất ít chủ nhà biết cách phân biệt đâu là linh kiện thật và đâu là hàng nhái trôi nổi trên thị trường.",
+      "in": {
+        "type": "cut"
+      },
+      "sfx": [],
+      "tpl": "ai",
+      "args": {
+        "img": "scene_06",
+        "crop": 1.08,
+        "focus": [
+          0.55,
+          0.48
+        ],
+        "zoom": [
+          0.55,
+          0.48,
+          1.14,
+          0,
+          5.7830000000000155
+        ]
+      }
+    },
+    {
+      "id": "s031",
+      "start": 205.383,
+      "end": 213.43,
+      "line": "Lợi dụng điểm yếu này, không ít thợ vô lương tâm đã mang theo sẵn những loại dây điện lõi nhôm mạ đồng, tiết diện thực tế nhỏ hơn nhiều so với thông số in trên vỏ.",
+      "in": {
+        "type": "cut"
+      },
+      "sfx": [],
+      "tpl": "comp",
+      "args": {
+        "bg": "paper",
+        "people": [
+          {
+            "preset": "craftsman",
+            "x": 0.3,
+            "from": 0.24,
+            "to": 0.33,
+            "pose": "point",
+            "face": "angry",
+            "talk": true
+          },
+          {
+            "preset": "host",
+            "x": 0.68,
+            "pose": "scared",
+            "face": "shock",
+            "look": -1
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              0.38,
+              0.42
+            ],
+            "to": [
+              0.6,
+              0.42
+            ],
+            "color": "#c9473a",
+            "at": 0.4
+          }
+        ],
+        "zoom": [
+          0.5,
+          0.5,
+          1.06,
+          0,
+          8.046999999999997
+        ]
+      }
+    },
+    {
+      "id": "s032",
+      "start": 213.43,
+      "end": 221.304,
+      "line": "Thậm chí, họ lắp những chiếc aptomat rởm có giá nhập chỉ bằng một phần ba hàng thật, bên trong ruột rỗng tuếch hoặc lò xo ngắt mạch hoạt động cực kỳ kém.",
+      "in": {
+        "type": "cut"
+      },
+      "sfx": [],
+      "tpl": "chart",
+      "args": {
+        "bg": "paper",
+        "kind": "bar",
+        "title": "SO SÁNH CHI PHÍ & RỦI RO VẬT TƯ",
+        "data": [
+          30,
+          85,
+          100
+        ],
+        "labels": [
+          "Hàng nhái (nhập)",
+          "Thu khách",
+          "Nguy cơ cháy"
+        ],
+        "highlight": 2,
+        "unit": "%"
+      }
+    },
+    {
+      "id": "s033",
+      "start": 221.304,
+      "end": 227.403,
+      "line": "Khi mọi thứ được đóng nắp nhựa lại hoặc trát kín xi măng vào tường, bạn hoàn toàn không thể nhìn thấy sự khác biệt bằng mắt thường.",
+      "in": {
+        "type": "cut"
+      },
+      "sfx": [],
+      "tpl": "host",
+      "args": {
+        "bg": "white",
+        "pose": "hips",
+        "face": "worried",
+        "talk": true,
+        "x": 0.36,
+        "look": 1,
+        "zoom": [
+          0.5,
+          0.5,
+          1.07,
+          0,
+          6.0989999999999895
+        ]
+      }
+    },
+    {
+      "id": "s034",
+      "start": 227.403,
+      "end": 233.458,
+      "line": "Bóng đèn vẫn sáng, điều hòa vẫn chạy, và bạn tin rằng mình vừa bỏ tiền ra để mua lấy sự yên tâm tuyệt đối.",
+      "in": {
+        "type": "cut"
+      },
+      "sfx": [],
+      "tpl": "ai",
+      "args": {
+        "img": "scene_05",
+        "crop": 1.08,
+        "focus": [
+          0.55,
+          0.48
+        ],
+        "zoom": [
+          0.55,
+          0.48,
+          1.14,
+          0,
+          6.055000000000007
+        ]
+      }
+    },
+    {
+      "id": "s035",
+      "start": 233.458,
+      "end": 238.421,
+      "line": "Nhưng thực chất, bạn vừa tự tay trả tiền để gắn một quả bom hẹn giờ ngay trong ngôi nhà của mình.",
+      "in": {
+        "type": "cut"
+      },
+      "sfx": [],
+      "tpl": "note",
+      "args": {
+        "bg": "table",
+        "text": "Nhưng thực chất, bạn vừa tự tay trả tiền để gắn một quả bom hẹn giờ ...",
+        "sub": "CẢNH BÁO AN TOÀN ĐIỆN",
+        "size": 58
+      }
+    },
+    {
+      "id": "s036",
+      "start": 238.421,
+      "end": 249.1,
+      "line": "Dây lõi nhôm mạ đồng có điện trở cao hơn dây đồng nguyên chất rất nhiều, đồng nghĩa với việc mỗi khi bạn bật bình nóng lạnh, bếp từ hay máy lạnh cùng lúc, sợi dây bên trong tường sẽ âm thầm nóng rực lên.",
+      "in": {
+        "type": "cut"
+      },
+      "sfx": [],
+      "tpl": "chart",
+      "args": {
+        "bg": "paper",
+        "kind": "bar",
+        "title": "SO SÁNH CHI PHÍ & RỦI RO VẬT TƯ",
+        "data": [
+          30,
+          85,
+          100
+        ],
+        "labels": [
+          "Hàng nhái (nhập)",
+          "Thu khách",
+          "Nguy cơ cháy"
+        ],
+        "highlight": 2,
+        "unit": "%"
+      }
+    },
+    {
+      "id": "s037",
+      "start": 249.1,
+      "end": 256.577,
+      "line": "Lớp vỏ nhựa kém chất lượng dần giòn gãy, chảy nhựa theo thời gian, còn chiếc cầu dao giả thì lại không chịu tự ngắt khi xảy ra quá tải hoặc rò điện.",
+      "in": {
+        "type": "cut"
+      },
+      "sfx": [],
+      "tpl": "host",
+      "args": {
+        "bg": "white",
+        "pose": "present",
+        "face": "thinking",
+        "talk": true,
+        "x": 0.36,
+        "look": 1,
+        "zoom": [
+          0.5,
+          0.5,
+          1.07,
+          0,
+          7.477000000000004
+        ]
+      }
+    },
+    {
+      "id": "s038",
+      "start": 256.577,
+      "end": 266.399,
+      "line": "Nhiều vụ hỏa hoạn thương tâm xuất phát từ chập điện âm tường thực chất không phải do thiết bị trong nhà bạn xấu, mà bắt nguồn từ chính những mối nối ẩu và những cuộn dây giả được lắp đặt từ nhiều năm trước.",
+      "in": {
+        "type": "cut"
+      },
+      "sfx": [],
+      "tpl": "ai",
+      "args": {
+        "img": "scene_06",
+        "crop": 1.08,
+        "focus": [
+          0.55,
+          0.48
+        ],
+        "zoom": [
+          0.55,
+          0.48,
+          1.14,
+          0,
+          9.822000000000003
+        ]
+      }
+    },
+    {
+      "id": "s039",
+      "start": 266.399,
+      "end": 272.841,
+      "line": "Đến khi hậu quả xảy ra, người thợ năm xưa đã biến mất từ lâu, chỉ còn lại gia chủ phải gánh chịu toàn bộ tổn thất.",
+      "in": {
+        "type": "cut"
+      },
+      "sfx": [],
+      "tpl": "comp",
+      "args": {
+        "bg": "paper",
+        "people": [
+          {
+            "preset": "craftsman",
+            "x": 0.3,
+            "from": 0.24,
+            "to": 0.33,
+            "pose": "point",
+            "face": "angry",
+            "talk": true
+          },
+          {
+            "preset": "host",
+            "x": 0.68,
+            "pose": "scared",
+            "face": "shock",
+            "look": -1
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              0.38,
+              0.42
+            ],
+            "to": [
+              0.6,
+              0.42
+            ],
+            "color": "#c9473a",
+            "at": 0.4
+          }
+        ],
+        "zoom": [
+          0.5,
+          0.5,
+          1.06,
+          0,
+          6.442000000000007
+        ]
+      }
+    },
+    {
+      "id": "s040",
+      "start": 272.841,
+      "end": 276.952,
+      "line": "Mặt tối thứ ba: Chặt chém lúc nửa đêm và cái bẫy an ninh ít người đề phòng.",
+      "in": {
+        "type": "fade"
+      },
+      "sfx": [
+        {
+          "at": 0.1,
+          "name": "whoosh_fast",
+          "gain": -8
+        }
+      ],
+      "tpl": "title",
+      "args": {
+        "bg": "paper",
+        "text": "MẶT TỐI #3: CHẶT CHÉM ĐÊM KHUYA & BẪY AN NINH",
+        "sub": "SỰ THẬT ÍT AI DÁM NÓI",
+        "size": 76,
+        "color": "#c9473a"
+      }
+    },
+    {
+      "id": "s041",
+      "start": 276.952,
+      "end": 283.041,
+      "line": "Có một quy luật ngầm mà nhiều nhóm thợ vãng lai thuộc nằm lòng: Khách hàng càng hoảng loạn thì ví tiền càng dễ mở.",
+      "in": {
+        "type": "cut"
+      },
+      "sfx": [],
+      "tpl": "host",
+      "args": {
+        "bg": "white",
+        "pose": "stop",
+        "face": "neutral",
+        "talk": true,
+        "x": 0.36,
+        "look": 1,
+        "zoom": [
+          0.5,
+          0.5,
+          1.07,
+          0,
+          6.088999999999999
+        ]
+      }
+    },
+    {
+      "id": "s042",
+      "start": 283.041,
+      "end": 290.103,
+      "line": "Hãy tưởng tượng trời đang mưa bão tầm tã lúc mười một giờ đêm, cả nhà tối om, trẻ nhỏ khóc vì nóng bức, tủ lạnh đầy đồ ăn sắp hỏng.",
+      "in": {
+        "type": "cut"
+      },
+      "sfx": [],
+      "tpl": "ai",
+      "args": {
+        "img": "scene_07",
+        "crop": 1.08,
+        "focus": [
+          0.55,
+          0.48
+        ],
+        "zoom": [
+          0.55,
+          0.48,
+          1.14,
+          0,
+          7.062000000000012
+        ]
+      }
+    },
+    {
+      "id": "s043",
+      "start": 290.103,
+      "end": 297.684,
+      "line": "Lúc đó, bạn sẽ không còn đủ bình tĩnh để gọi hỏi giá ba bốn nơi khác nhau, mà chỉ mong có ai đó đến bật lại nguồn điện càng nhanh càng tốt.",
+      "in": {
+        "type": "cut"
+      },
+      "sfx": [],
+      "tpl": "comp",
+      "args": {
+        "bg": "paper",
+        "people": [
+          {
+            "preset": "craftsman",
+            "x": 0.3,
+            "from": 0.24,
+            "to": 0.33,
+            "pose": "point",
+            "face": "angry",
+            "talk": true
+          },
+          {
+            "preset": "host",
+            "x": 0.68,
+            "pose": "scared",
+            "face": "shock",
+            "look": -1
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              0.38,
+              0.42
+            ],
+            "to": [
+              0.6,
+              0.42
+            ],
+            "color": "#c9473a",
+            "at": 0.4
+          }
+        ],
+        "zoom": [
+          0.5,
+          0.5,
+          1.06,
+          0,
+          7.581000000000017
+        ]
+      }
+    },
+    {
+      "id": "s044",
+      "start": 297.684,
+      "end": 304.045,
+      "line": "Nhiều đối tượng chuyên canh những khung giờ nhạy cảm như đêm khuya, cuối tuần hoặc dịp lễ Tết để hét giá gấp năm, gấp mười lần ngày thường.",
+      "in": {
+        "type": "cut"
+      },
+      "sfx": [],
+      "tpl": "counter",
+      "args": {
+        "bg": "paper",
+        "from": 50000,
+        "to": 3500000,
+        "suffix": "đ",
+        "color": "#c9473a",
+        "label": "HÓA ĐƠN BỊ VẼ BỆNH THỔI PHỒNG",
+        "dur": 2.2
+      }
+    },
+    {
+      "id": "s045",
+      "start": 304.045,
+      "end": 310.352,
+      "line": "Họ thường từ chối báo giá trọn gói trước khi làm, chỉ nói mơ hồ rằng cứ để họ kiểm tra rồi tính toán hỗ trợ sau.",
+      "in": {
+        "type": "cut"
+      },
+      "sfx": [],
+      "tpl": "host",
+      "args": {
+        "bg": "white",
+        "pose": "think",
+        "face": "worried",
+        "talk": true,
+        "x": 0.36,
+        "look": 1,
+        "zoom": [
+          0.5,
+          0.5,
+          1.07,
+          0,
+          6.3069999999999595
+        ]
+      }
+    },
+    {
+      "id": "s046",
+      "start": 310.352,
+      "end": 320.791,
+      "line": "Nhưng khi vừa đóng cầu dao cho đèn sáng trở lại, họ lập tức đưa ra một tờ hóa đơn với hàng loạt khoản phụ phí vô lý như phí kiểm tra ban đêm, phí xử lý khẩn cấp, phí đo mạch và phí vật tư tách rời.",
+      "in": {
+        "type": "cut"
+      },
+      "sfx": [],
+      "tpl": "ai",
+      "args": {
+        "img": "scene_07",
+        "crop": 1.08,
+        "focus": [
+          0.55,
+          0.48
+        ],
+        "zoom": [
+          0.55,
+          0.48,
+          1.14,
+          0,
+          10.439000000000021
+        ]
+      }
+    },
+    {
+      "id": "s047",
+      "start": 320.791,
+      "end": 331.527,
+      "line": "Nếu chủ nhà phản ứng không chịu trả, một số nhóm thợ còn đi hai đến ba người để gây áp lực tâm lý, khiến nhiều gia đình đặc biệt là người lớn tuổi hoặc phụ nữ sống một mình phải ngậm ngùi móc ví cho xong chuyện.",
+      "in": {
+        "type": "cut"
+      },
+      "sfx": [],
+      "tpl": "comp",
+      "args": {
+        "bg": "paper",
+        "people": [
+          {
+            "preset": "craftsman",
+            "x": 0.3,
+            "from": 0.24,
+            "to": 0.33,
+            "pose": "point",
+            "face": "angry",
+            "talk": true
+          },
+          {
+            "preset": "host",
+            "x": 0.68,
+            "pose": "scared",
+            "face": "shock",
+            "look": -1
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              0.38,
+              0.42
+            ],
+            "to": [
+              0.6,
+              0.42
+            ],
+            "color": "#c9473a",
+            "at": 0.4
+          }
+        ],
+        "zoom": [
+          0.5,
+          0.5,
+          1.06,
+          0,
+          10.73599999999999
+        ]
+      }
+    },
+    {
+      "id": "s048",
+      "start": 331.527,
+      "end": 337.389,
+      "line": "Đáng báo động hơn, báo chí từng nhiều lần cảnh báo về chiêu trò giả danh thợ sửa điện nước để trộm cắp tài sản.",
+      "in": {
+        "type": "cut"
+      },
+      "sfx": [],
+      "tpl": "bighead",
+      "args": {
+        "bg": "white",
+        "preset": "host",
+        "face": "sad",
+        "talk": true,
+        "x": 0.5,
+        "hand": "!"
+      }
+    },
+    {
+      "id": "s049",
+      "start": 337.389,
+      "end": 344.904,
+      "line": "Kẻ gian thường đi theo cặp, một người cố tình đánh lạc hướng chủ nhà bằng cách nhờ xuống tầng dưới đứng giữ cầu dao hoặc ra ngoài xem đồng hồ điện.",
+      "in": {
+        "type": "cut"
+      },
+      "sfx": [],
+      "tpl": "host",
+      "args": {
+        "bg": "white",
+        "pose": "facepalm",
+        "face": "thinking",
+        "talk": true,
+        "x": 0.36,
+        "look": 1,
+        "zoom": [
+          0.5,
+          0.5,
+          1.07,
+          0,
+          7.514999999999986
+        ]
+      }
+    },
+    {
+      "id": "s050",
+      "start": 344.904,
+      "end": 354.184,
+      "line": "Trong vài phút ngắn ngủi gia chủ rời mắt khỏi phòng ngủ, đồng bọn ở lại phía trên sẽ nhanh chóng lục lọi túi xách, két sắt, điện thoại rồi tìm cớ hẹn quay lại lấy đồ nghề và tẩu thoát.",
+      "in": {
+        "type": "cut"
+      },
+      "sfx": [],
+      "tpl": "ai",
+      "args": {
+        "img": "scene_07",
+        "crop": 1.08,
+        "focus": [
+          0.55,
+          0.48
+        ],
+        "zoom": [
+          0.55,
+          0.48,
+          1.14,
+          0,
+          9.28000000000003
+        ]
+      }
+    },
+    {
+      "id": "s051",
+      "start": 354.184,
+      "end": 361.795,
+      "line": "Chỉ vì một cuộc gọi vội vàng không kiểm chứng nguồn gốc, bạn không chỉ mất tiền oan mà còn vô tình mở cửa rước rủi ro an ninh vào tận trong nhà.",
+      "in": {
+        "type": "cut"
+      },
+      "sfx": [],
+      "tpl": "comp",
+      "args": {
+        "bg": "paper",
+        "people": [
+          {
+            "preset": "craftsman",
+            "x": 0.3,
+            "from": 0.24,
+            "to": 0.33,
+            "pose": "point",
+            "face": "angry",
+            "talk": true
+          },
+          {
+            "preset": "host",
+            "x": 0.68,
+            "pose": "scared",
+            "face": "shock",
+            "look": -1
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              0.38,
+              0.42
+            ],
+            "to": [
+              0.6,
+              0.42
+            ],
+            "color": "#c9473a",
+            "at": 0.4
+          }
+        ],
+        "zoom": [
+          0.5,
+          0.5,
+          1.06,
+          0,
+          7.61099999999999
+        ]
+      }
+    },
+    {
+      "id": "s052",
+      "start": 361.795,
+      "end": 365.915,
+      "line": "Mặt tối thứ tư: Góc khuất đẫm mồ hôi của người thợ chân chính trên lằn ranh sinh tử.",
+      "in": {
+        "type": "fade"
+      },
+      "sfx": [
+        {
+          "at": 0.1,
+          "name": "whoosh_fast",
+          "gain": -8
+        }
+      ],
+      "tpl": "title",
+      "args": {
+        "bg": "paper",
+        "text": "MẶT TỐI #4: LẰN RANH SINH TỬ CỦA THỢ CHÂN CHÍNH",
+        "sub": "SỰ THẬT ÍT AI DÁM NÓI",
+        "size": 76,
+        "color": "#c9473a"
+      }
+    },
+    {
+      "id": "s053",
+      "start": 365.915,
+      "end": 374.599,
+      "line": "Nói đi cũng phải nói lại, nếu chỉ nhìn ngành sửa điện qua những kẻ lừa đảo thì thật quá bất công với hàng trăm nghìn người thợ lành nghề đang ngày đêm giữ cho ánh sáng không bao giờ tắt.",
+      "in": {
+        "type": "cut"
+      },
+      "sfx": [],
+      "tpl": "host",
+      "args": {
+        "bg": "white",
+        "pose": "shrug",
+        "face": "neutral",
+        "talk": true,
+        "x": 0.36,
+        "look": 1,
+        "zoom": [
+          0.5,
+          0.5,
+          1.07,
+          0,
+          8.683999999999969
+        ]
+      }
+    },
+    {
+      "id": "s054",
+      "start": 374.599,
+      "end": 379.636,
+      "line": "Bởi mặt tối thứ tư của ngành này lại nằm ở chính cuộc sống khắc nghiệt của người làm nghề chân chính.",
+      "in": {
+        "type": "cut"
+      },
+      "sfx": [],
+      "tpl": "ai",
+      "args": {
+        "img": "scene_10",
+        "crop": 1.08,
+        "focus": [
+          0.55,
+          0.48
+        ],
+        "zoom": [
+          0.55,
+          0.48,
+          1.14,
+          0,
+          5.037000000000035
+        ]
+      }
+    },
+    {
+      "id": "s055",
+      "start": 379.636,
+      "end": 390.233,
+      "line": "Khi người khác đang ngủ ngon trong chăn ấm giữa đêm giông bão, người thợ điện phải khoác áo mưa, trèo lên những cột điện trơn trượt hoặc chui vào những hộp kỹ thuật chật hẹp, ẩm ướt đầy bụi bặm và côn trùng.",
+      "in": {
+        "type": "cut"
+      },
+      "sfx": [],
+      "tpl": "comp",
+      "args": {
+        "bg": "paper",
+        "people": [
+          {
+            "preset": "craftsman",
+            "x": 0.3,
+            "from": 0.24,
+            "to": 0.33,
+            "pose": "present",
+            "face": "worried",
+            "talk": true
+          },
+          {
+            "preset": "host",
+            "x": 0.68,
+            "pose": "think",
+            "face": "worried",
+            "look": -1
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              0.38,
+              0.42
+            ],
+            "to": [
+              0.6,
+              0.42
+            ],
+            "color": "#c9473a",
+            "at": 0.4
+          }
+        ],
+        "zoom": [
+          0.5,
+          0.5,
+          1.06,
+          0,
+          10.59699999999998
+        ]
+      }
+    },
+    {
+      "id": "s056",
+      "start": 390.233,
+      "end": 397.428,
+      "line": "Khác với những nghề sửa chữa thông thường nơi sai sót chỉ làm hỏng đồ đạc, trong nghề điện, một sai lầm nhỏ có thể không bao giờ có cơ hội sửa lại.",
+      "in": {
+        "type": "cut"
+      },
+      "sfx": [],
+      "tpl": "note",
+      "args": {
+        "bg": "table",
+        "text": "Khác với những nghề sửa chữa thông thường nơi sai sót chỉ làm hỏng đ...",
+        "sub": "CẢNH BÁO AN TOÀN ĐIỆN",
+        "size": 58
+      }
+    },
+    {
+      "id": "s057",
+      "start": 397.428,
+      "end": 403.81,
+      "line": "Dòng điện không có màu sắc, không có mùi vị và cũng không phát ra tiếng cảnh báo trước khi phóng qua cơ thể con người.",
+      "in": {
+        "type": "cut"
+      },
+      "sfx": [],
+      "tpl": "host",
+      "args": {
+        "bg": "white",
+        "pose": "point",
+        "face": "worried",
+        "talk": true,
+        "x": 0.36,
+        "look": 1,
+        "zoom": [
+          0.5,
+          0.5,
+          1.07,
+          0,
+          6.382000000000005
+        ]
+      }
+    },
+    {
+      "id": "s058",
+      "start": 403.81,
+      "end": 412.475,
+      "line": "Rất nhiều thợ sửa điện dân dụng tự do làm việc quanh năm mà không hề có bảo hiểm tai nạn lao động, không có chế độ nghỉ dưỡng, thậm chí phải tự bỏ tiền mua đồ nghề bảo hộ.",
+      "in": {
+        "type": "cut"
+      },
+      "sfx": [],
+      "tpl": "ai",
+      "args": {
+        "img": "scene_09",
+        "crop": 1.08,
+        "focus": [
+          0.55,
+          0.48
+        ],
+        "zoom": [
+          0.55,
+          0.48,
+          1.14,
+          0,
+          8.66500000000002
+        ]
+      }
+    },
+    {
+      "id": "s059",
+      "start": 412.475,
+      "end": 421.521,
+      "line": "Áp lực kinh tế đôi khi buộc họ phải chấp nhận thao tác trong những điều kiện cực kỳ nguy hiểm, như sửa chữa khi nguồn điện chưa được ngắt hoàn toàn vì khách hàng không muốn tắt máy móc kinh doanh.",
+      "in": {
+        "type": "cut"
+      },
+      "sfx": [],
+      "tpl": "comp",
+      "args": {
+        "bg": "paper",
+        "people": [
+          {
+            "preset": "craftsman",
+            "x": 0.3,
+            "from": 0.24,
+            "to": 0.33,
+            "pose": "present",
+            "face": "worried",
+            "talk": true
+          },
+          {
+            "preset": "host",
+            "x": 0.68,
+            "pose": "think",
+            "face": "worried",
+            "look": -1
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              0.38,
+              0.42
+            ],
+            "to": [
+              0.6,
+              0.42
+            ],
+            "color": "#c9473a",
+            "at": 0.4
+          }
+        ],
+        "zoom": [
+          0.5,
+          0.5,
+          1.06,
+          0,
+          9.045999999999992
+        ]
+      }
+    },
+    {
+      "id": "s060",
+      "start": 421.521,
+      "end": 430.36,
+      "line": "Chỉ cần một chút mồ hôi rơi xuống, một chiếc kìm cách điện bị hở nhẹ, hoặc ai đó vô tình bật lại cầu dao tổng mà không báo trước, bi kịch có thể ập đến trong tích tắc.",
+      "in": {
+        "type": "cut"
+      },
+      "sfx": [],
+      "tpl": "bighead",
+      "args": {
+        "bg": "white",
+        "preset": "craftsman",
+        "face": "sad",
+        "talk": true,
+        "x": 0.5,
+        "hand": false
+      }
+    },
+    {
+      "id": "s061",
+      "start": 430.36,
+      "end": 441.214,
+      "line": "Ngoài nguy cơ tai nạn, người thợ điện còn phải đối mặt với các bệnh nghề nghiệp âm thầm như đau cột sống do leo trèo mang vác nặng, bệnh hô hấp do hít bụi khoan đục tường mỗi ngày, và sự căng thẳng thần kinh kéo dài.",
+      "in": {
+        "type": "cut"
+      },
+      "sfx": [],
+      "tpl": "host",
+      "args": {
+        "bg": "white",
+        "pose": "hips",
+        "face": "thinking",
+        "talk": true,
+        "x": 0.36,
+        "look": 1,
+        "zoom": [
+          0.5,
+          0.5,
+          1.07,
+          0,
+          10.853999999999985
+        ]
+      }
+    },
+    {
+      "id": "s062",
+      "start": 441.214,
+      "end": 453.317,
+      "line": "Thế nhưng, trớ trêu thay, khi họ làm việc cẩn thận, đo đạc kỹ lưỡng và báo mức giá tương xứng với công sức lẫn rủi ro, họ lại thường xuyên bị khách hàng nghi ngờ, mặc cả từng đồng chỉ vì ác cảm mà những kẻ thợ dỏm trước đó gây ra.",
+      "in": {
+        "type": "cut"
+      },
+      "sfx": [],
+      "tpl": "ai",
+      "args": {
+        "img": "scene_10",
+        "crop": 1.08,
+        "focus": [
+          0.55,
+          0.48
+        ],
+        "zoom": [
+          0.55,
+          0.48,
+          1.14,
+          0,
+          12.103000000000009
+        ]
+      }
+    },
+    {
+      "id": "s063",
+      "start": 453.317,
+      "end": 457.616,
+      "line": "Mặt tối thứ năm: Vòng xoáy phá giá và nghịch lý của một thị trường không chứng chỉ.",
+      "in": {
+        "type": "fade"
+      },
+      "sfx": [
+        {
+          "at": 0.1,
+          "name": "whoosh_fast",
+          "gain": -8
+        }
+      ],
+      "tpl": "title",
+      "args": {
+        "bg": "paper",
+        "text": "MẶT TỐI #5: VÒNG XOÁY PHÁ GIÁ KHÔNG CHỨNG CHỈ",
+        "sub": "SỰ THẬT ÍT AI DÁM NÓI",
+        "size": 76,
+        "color": "#c9473a"
+      }
+    },
+    {
+      "id": "s064",
+      "start": 457.616,
+      "end": 464.746,
+      "line": "Đây chính là mặt tối sâu xa nhất mà mình đã nhắc tới ở đầu video, bởi nó là gốc rễ sinh ra gần như toàn bộ bốn vấn đề kể trên.",
+      "in": {
+        "type": "cut"
+      },
+      "sfx": [],
+      "tpl": "bighead",
+      "args": {
+        "bg": "white",
+        "preset": "host",
+        "face": "thinking",
+        "talk": true,
+        "x": 0.5,
+        "hand": false
+      }
+    },
+    {
+      "id": "s065",
+      "start": 464.746,
+      "end": 476.286,
+      "line": "Ở nhiều quốc gia phát triển, muốn cầm kìm sửa một ổ điện trong nhà người khác, người thợ bắt buộc phải trải qua hàng nghìn giờ học nghề, thi lấy giấy phép hành nghề nghiêm ngặt và chịu trách nhiệm pháp lý nếu đấu nối sai tiêu chuẩn.",
+      "in": {
+        "type": "cut"
+      },
+      "sfx": [],
+      "tpl": "host",
+      "args": {
+        "bg": "white",
+        "pose": "present",
+        "face": "neutral",
+        "talk": true,
+        "x": 0.36,
+        "look": 1,
+        "zoom": [
+          0.5,
+          0.5,
+          1.07,
+          0,
+          11.54000000000002
+        ]
+      }
+    },
+    {
+      "id": "s066",
+      "start": 476.286,
+      "end": 481.025,
+      "line": "Còn trong thực tế thị trường sửa điện tự phát, rào cản gia nhập nghề gần như bằng không.",
+      "in": {
+        "type": "cut"
+      },
+      "sfx": [],
+      "tpl": "ai",
+      "args": {
+        "img": "scene_11",
+        "crop": 1.08,
+        "focus": [
+          0.55,
+          0.48
+        ],
+        "zoom": [
+          0.55,
+          0.48,
+          1.14,
+          0,
+          4.738999999999976
+        ]
+      }
+    },
+    {
+      "id": "s067",
+      "start": 481.025,
+      "end": 490.138,
+      "line": "Bất kỳ ai chỉ cần xem vài video hướng dẫn trên mạng, mua một bộ tua vít, một chiếc bút thử điện và in vài trăm tờ rơi là đã có thể tự xưng là kỹ sư điện nước chuyên nghiệp.",
+      "in": {
+        "type": "cut"
+      },
+      "sfx": [],
+      "tpl": "comp",
+      "args": {
+        "bg": "paper",
+        "people": [
+          {
+            "preset": "craftsman",
+            "x": 0.3,
+            "from": 0.24,
+            "to": 0.33,
+            "pose": "point",
+            "face": "angry",
+            "talk": true
+          },
+          {
+            "preset": "host",
+            "x": 0.68,
+            "pose": "think",
+            "face": "worried",
+            "look": -1
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              0.38,
+              0.42
+            ],
+            "to": [
+              0.6,
+              0.42
+            ],
+            "color": "#c9473a",
+            "at": 0.4
+          }
+        ],
+        "zoom": [
+          0.5,
+          0.5,
+          1.06,
+          0,
+          9.113
+        ]
+      }
+    },
+    {
+      "id": "s068",
+      "start": 490.138,
+      "end": 494.222,
+      "line": "Hậu quả của thị trường không kiểm soát này là một cuộc đua phá giá đầy khốc liệt.",
+      "in": {
+        "type": "cut"
+      },
+      "sfx": [],
+      "tpl": "bighead",
+      "args": {
+        "bg": "white",
+        "preset": "host",
+        "face": "worried",
+        "talk": true,
+        "x": 0.5,
+        "hand": false
+      }
+    },
+    {
+      "id": "s069",
+      "start": 494.222,
+      "end": 502.239,
+      "line": "Những tay thợ tay ngang không mất chi phí đào tạo, không đóng thuế, không mua thiết bị đo đạc đắt tiền nên sẵn sàng nhận việc với mức giá công cực kỳ rẻ mạt.",
+      "in": {
+        "type": "cut"
+      },
+      "sfx": [],
+      "tpl": "host",
+      "args": {
+        "bg": "white",
+        "pose": "stop",
+        "face": "worried",
+        "talk": true,
+        "x": 0.36,
+        "look": 1,
+        "zoom": [
+          0.5,
+          0.5,
+          1.07,
+          0,
+          8.016999999999996
+        ]
+      }
+    },
+    {
+      "id": "s070",
+      "start": 502.239,
+      "end": 510.373,
+      "line": "Để bù lại phần tiền công rẻ đó, họ buộc phải làm ẩu cho nhanh xong việc, cắt xén vật tư, dùng hàng nhái hoặc quay sang vẽ bệnh để moi thêm tiền của khách.",
+      "in": {
+        "type": "cut"
+      },
+      "sfx": [],
+      "tpl": "ai",
+      "args": {
+        "img": "scene_11",
+        "crop": 1.08,
+        "focus": [
+          0.55,
+          0.48
+        ],
+        "zoom": [
+          0.55,
+          0.48,
+          1.14,
+          0,
+          8.134000000000015
+        ]
+      }
+    },
+    {
+      "id": "s071",
+      "start": 510.373,
+      "end": 518.319,
+      "line": "Trong khi đó, người thợ được đào tạo bài bản, làm đúng quy chuẩn kỹ thuật, dùng dây đồng chuẩn và có chế độ bảo hành đàng hoàng lại bị khách hàng chê đắt.",
+      "in": {
+        "type": "cut"
+      },
+      "sfx": [],
+      "tpl": "comp",
+      "args": {
+        "bg": "paper",
+        "people": [
+          {
+            "preset": "craftsman",
+            "x": 0.3,
+            "from": 0.24,
+            "to": 0.33,
+            "pose": "point",
+            "face": "angry",
+            "talk": true
+          },
+          {
+            "preset": "host",
+            "x": 0.68,
+            "pose": "think",
+            "face": "worried",
+            "look": -1
+          }
+        ],
+        "arrows": [
+          {
+            "from": [
+              0.38,
+              0.42
+            ],
+            "to": [
+              0.6,
+              0.42
+            ],
+            "color": "#c9473a",
+            "at": 0.4
+          }
+        ],
+        "zoom": [
+          0.5,
+          0.5,
+          1.06,
+          0,
+          7.9459999999999695
+        ]
+      }
+    },
+    {
+      "id": "s072",
+      "start": 518.319,
+      "end": 527.724,
+      "line": "Dần dần, thị trường rơi vào một nghịch lý đáng buồn: Người làm thật thà thì chật vật khó sống, còn kẻ làm ăn gian dối lại sống khỏe nhờ quảng cáo rầm rộ và tâm lý ham rẻ của đám đông.",
+      "in": {
+        "type": "cut"
+      },
+      "sfx": [],
+      "tpl": "scale",
+      "args": {
+        "bg": "paper",
+        "tilt": 0.7,
+        "left": {
+          "person": {
+            "preset": "craftsman",
+            "face": "worried",
+            "pose": "shrug"
+          },
+          "label": "THỢ LÀM THẬT"
+        },
+        "right": {
+          "person": {
+            "preset": "host",
+            "face": "happy",
+            "pose": "cheer"
+          },
+          "label": "THỢ PHÁ GIÁ"
+        }
+      }
+    },
+    {
+      "id": "s073",
+      "start": 527.724,
+      "end": 537.653,
+      "line": "Và rốt cuộc, người chịu thiệt hại nặng nề nhất trong vòng xoáy này lại không ai khác ngoài chính chúng ta, những người tiêu dùng đang sống mỗi ngày bên cạnh những đường dây điện đầy rủi ro.",
+      "in": {
+        "type": "cut"
+      },
+      "sfx": [],
+      "tpl": "host",
+      "args": {
+        "bg": "white",
+        "pose": "think",
+        "face": "thinking",
+        "talk": true,
+        "x": 0.36,
+        "look": 1,
+        "zoom": [
+          0.5,
+          0.5,
+          1.07,
+          0,
+          9.928999999999974
+        ]
+      }
+    },
+    {
+      "id": "s074",
+      "start": 537.653,
+      "end": 545.652,
+      "line": "Hiểu rõ năm mặt tối này không phải để chúng ta mất niềm tin vào tất cả thợ sửa điện, mà để chúng ta biết cách tự bảo vệ gia đình mình một cách thông minh hơn.",
+      "in": {
+        "type": "cut"
+      },
+      "sfx": [],
+      "tpl": "ai",
+      "args": {
+        "img": "scene_14",
+        "crop": 1.08,
+        "focus": [
+          0.55,
+          0.48
+        ],
+        "zoom": [
+          0.55,
+          0.48,
+          1.14,
+          0,
+          7.999000000000024
+        ]
+      }
+    },
+    {
+      "id": "s075",
+      "start": 545.652,
+      "end": 549.775,
+      "line": "Lần tới nếu nhà bạn gặp sự cố điện, hãy ghi nhớ bốn nguyên tắc vàng sau đây.",
+      "in": {
+        "type": "cut"
+      },
+      "sfx": [],
+      "tpl": "list",
+      "args": {
+        "bg": "table",
+        "title": "4 NGUYÊN TẮC VÀNG",
+        "w": 0.56,
+        "items": [
+          {
+            "text": "Không gọi số dán cột điện",
+            "state": "check",
+            "at": 0.1,
+            "stateAt": 0.5
+          },
+          {
+            "text": "Báo giá trọn gói trước khi làm",
+            "state": "check",
+            "at": 0.3,
+            "stateAt": 0.9
+          },
+          {
+            "text": "Kiểm tra tem & vật tư chính hãng",
+            "state": "check",
+            "at": 0.5,
+            "stateAt": 1.3
+          },
+          {
+            "text": "Trả công xứng đáng cho thợ thật",
+            "state": "check",
+            "at": 0.7,
+            "stateAt": 1.7
+          }
+        ]
+      }
+    },
+    {
+      "id": "s076",
+      "start": 549.775,
+      "end": 559.48,
+      "line": "Thứ nhất, tuyệt đối không gọi các số điện thoại vô danh dán trên cột điện hay tường nhà, mà hãy ưu tiên đơn vị có địa chỉ rõ ràng, đánh giá minh bạch hoặc thợ quen được người thân giới thiệu.",
+      "in": {
+        "type": "cut"
+      },
+      "sfx": [],
+      "tpl": "list",
+      "args": {
+        "bg": "table",
+        "title": "4 NGUYÊN TẮC VÀNG",
+        "w": 0.56,
+        "items": [
+          {
+            "text": "Không gọi số dán cột điện",
+            "state": "check",
+            "at": 0.1,
+            "stateAt": 0.5
+          },
+          {
+            "text": "Báo giá trọn gói trước khi làm",
+            "state": "check",
+            "at": 0.3,
+            "stateAt": 0.9
+          },
+          {
+            "text": "Kiểm tra tem & vật tư chính hãng",
+            "state": "check",
+            "at": 0.5,
+            "stateAt": 1.3
+          },
+          {
+            "text": "Trả công xứng đáng cho thợ thật",
+            "state": "check",
+            "at": 0.7,
+            "stateAt": 1.7
+          }
+        ]
+      }
+    },
+    {
+      "id": "s077",
+      "start": 559.48,
+      "end": 565.801,
+      "line": "Thứ hai, luôn yêu cầu kiểm tra xong và báo giá trọn gói tiền công lẫn vật tư trước khi đồng ý cho thợ bắt tay vào làm.",
+      "in": {
+        "type": "cut"
+      },
+      "sfx": [],
+      "tpl": "list",
+      "args": {
+        "bg": "table",
+        "title": "4 NGUYÊN TẮC VÀNG",
+        "w": 0.56,
+        "items": [
+          {
+            "text": "Không gọi số dán cột điện",
+            "state": "check",
+            "at": 0.1,
+            "stateAt": 0.5
+          },
+          {
+            "text": "Báo giá trọn gói trước khi làm",
+            "state": "check",
+            "at": 0.3,
+            "stateAt": 0.9
+          },
+          {
+            "text": "Kiểm tra tem & vật tư chính hãng",
+            "state": "check",
+            "at": 0.5,
+            "stateAt": 1.3
+          },
+          {
+            "text": "Trả công xứng đáng cho thợ thật",
+            "state": "check",
+            "at": 0.7,
+            "stateAt": 1.7
+          }
+        ]
+      }
+    },
+    {
+      "id": "s078",
+      "start": 565.801,
+      "end": 575.373,
+      "line": "Thứ ba, khi cần thay thế linh kiện như cầu dao hay dây điện, hãy kiểm tra kỹ bao bì, tem chống giả hoặc tự mua vật tư chính hãng tại đại lý uy tín rồi chỉ trả tiền công lắp đặt.",
+      "in": {
+        "type": "cut"
+      },
+      "sfx": [],
+      "tpl": "list",
+      "args": {
+        "bg": "table",
+        "title": "4 NGUYÊN TẮC VÀNG",
+        "w": 0.56,
+        "items": [
+          {
+            "text": "Không gọi số dán cột điện",
+            "state": "check",
+            "at": 0.1,
+            "stateAt": 0.5
+          },
+          {
+            "text": "Báo giá trọn gói trước khi làm",
+            "state": "check",
+            "at": 0.3,
+            "stateAt": 0.9
+          },
+          {
+            "text": "Kiểm tra tem & vật tư chính hãng",
+            "state": "check",
+            "at": 0.5,
+            "stateAt": 1.3
+          },
+          {
+            "text": "Trả công xứng đáng cho thợ thật",
+            "state": "check",
+            "at": 0.7,
+            "stateAt": 1.7
+          }
+        ]
+      }
+    },
+    {
+      "id": "s079",
+      "start": 575.373,
+      "end": 582.795,
+      "line": "Và thứ tư, hãy tôn trọng công sức của những người thợ chân chính, sẵn sàng trả mức công xứng đáng cho sự an toàn và tay nghề thật sự của họ.",
+      "in": {
+        "type": "cut"
+      },
+      "sfx": [],
+      "tpl": "list",
+      "args": {
+        "bg": "table",
+        "title": "4 NGUYÊN TẮC VÀNG",
+        "w": 0.56,
+        "items": [
+          {
+            "text": "Không gọi số dán cột điện",
+            "state": "check",
+            "at": 0.1,
+            "stateAt": 0.5
+          },
+          {
+            "text": "Báo giá trọn gói trước khi làm",
+            "state": "check",
+            "at": 0.3,
+            "stateAt": 0.9
+          },
+          {
+            "text": "Kiểm tra tem & vật tư chính hãng",
+            "state": "check",
+            "at": 0.5,
+            "stateAt": 1.3
+          },
+          {
+            "text": "Trả công xứng đáng cho thợ thật",
+            "state": "check",
+            "at": 0.7,
+            "stateAt": 1.7
+          }
+        ]
+      }
+    },
+    {
+      "id": "s080",
+      "start": 582.795,
+      "end": 590.282,
+      "line": "Bạn đã từng gặp tình huống dở khóc dở cười nào khi gọi thợ sửa điện, hay bản thân bạn đang làm trong ngành này và biết thêm góc khuất nào khác chưa?",
+      "in": {
+        "type": "cut"
+      },
+      "sfx": [],
+      "tpl": "bighead",
+      "args": {
+        "bg": "white",
+        "preset": "host",
+        "face": "worried",
+        "talk": true,
+        "x": 0.5,
+        "hand": false
+      }
+    },
+    {
+      "id": "s081",
+      "start": 590.282,
+      "end": 594.603,
+      "line": "Hãy chia sẻ câu chuyện của bạn ở phần bình luận bên dưới để mọi người cùng cảnh giác nhé.",
+      "in": {
+        "type": "cut"
+      },
+      "sfx": [],
+      "tpl": "host",
+      "args": {
+        "bg": "white",
+        "pose": "shrug",
+        "face": "worried",
+        "talk": true,
+        "x": 0.36,
+        "look": 1,
+        "zoom": [
+          0.5,
+          0.5,
+          1.07,
+          0,
+          4.320999999999913
+        ]
+      }
+    },
+    {
+      "id": "s082",
+      "start": 594.603,
+      "end": 601.814,
+      "line": "Nếu thấy video này hữu ích, đừng quên bấm thích và đăng ký kênh để không bỏ lỡ những tập tiếp theo bóc trần các mặt tối ít ai ngờ tới trong xã hội.",
+      "in": {
+        "type": "cut"
+      },
+      "sfx": [
+        {
+          "at": 1.6,
+          "name": "pop",
+          "gain": -8
+        }
+      ],
+      "tpl": "endcard",
+      "args": {
+        "bg": "room",
+        "button": "ĐĂNG KÝ KÊNH",
+        "done": "ĐÃ ĐĂNG KÝ ✓",
+        "text": "Đừng bỏ lỡ tập mặt tối xã hội tiếp theo!"
+      }
+    },
+    {
+      "id": "s083",
+      "start": 601.814,
+      "end": 606.428,
+      "line": "Cảm ơn bạn đã xem hết video, và hẹn gặp lại bạn trong câu chuyện kế tiếp.",
+      "in": {
+        "type": "cut"
+      },
+      "sfx": [
+        {
+          "at": 1.6,
+          "name": "pop",
+          "gain": -8
+        }
+      ],
+      "tpl": "endcard",
+      "args": {
+        "bg": "room",
+        "button": "ĐĂNG KÝ KÊNH",
+        "done": "ĐÃ ĐĂNG KÝ ✓",
+        "text": "Đừng bỏ lỡ tập mặt tối xã hội tiếp theo!"
+      }
+    }
+  ]
+}
